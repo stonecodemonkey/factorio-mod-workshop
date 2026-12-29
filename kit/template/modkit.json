@@ -1,0 +1,9 @@
+{
+  "mod": "@NAME@",
+  "official_mods": [
+    ["base", "elevated-rails", "quality", "recycler", "space-age"],
+    ["base"]
+  ],
+  "leave_out": [],
+  "stub": []
+}

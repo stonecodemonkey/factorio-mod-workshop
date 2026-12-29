@@ -1,0 +1,9 @@
+{
+  "name": "@NAME@",
+  "version": "0.1.0",
+  "title": "@TITLE@",
+  "author": "@AUTHOR@",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1"],
+  "description": "Describe your mod in one or two sentences."
+}
