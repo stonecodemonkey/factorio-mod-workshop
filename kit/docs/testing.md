@@ -80,7 +80,7 @@ end,
 
 ## Scenes: `tests/scenes`
 
-`python tools/modkit.py look <scene>` opens the visible game on a scene, for what only a person can judge. Close your own Factorio first.
+`python tools/modkit.py look <scene>` opens the visible game on a scene, for what only a person can judge. Close your own Factorio first. `test` builds every scene too, in the hidden game with the first set of `official_mods`, so a scene that fails is found before anyone looks at it.
 
 ```lua
 return function(s)
@@ -93,7 +93,7 @@ end
 
 | Setting | Means |
 | --- | --- |
-| `official_mods` | The game versions to test with: a list of lists. Remove `["base"]` if your mod needs Space Age |
+| `official_mods` | The game versions to test with: a list of lists. Remove `["base"]` if your mod needs Space Age. What this computer doesn't have is left out, and the result says so |
 | `time_limit` | Seconds before a run counts as stuck (120) |
 | `leave_out` | Files that don't go in the release |
 | `stub` | Files replaced by an empty module in the release |

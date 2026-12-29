@@ -20,6 +20,14 @@ Assistants cost money or have limits. A mod takes many messages, so start small.
 
 ## The first hour
 
+**The short way:** if your assistant already runs on this computer, let it do steps 1 to 5. Paste this to it:
+
+```
+Read https://github.com/stonecodemonkey/factorio-mod-workshop and follow its SETUP.md. Explain what will happen, and change nothing until I say yes.
+```
+
+**By hand:** if you don't have the kit yet, open that page in your browser, choose **Code**, then **Download ZIP**, and unzip it. This file is in its `kit` folder.
+
 **1. Install Python.** Get it from [python.org](https://www.python.org/downloads/). In the installer, tick **Add python.exe to PATH**. Open a terminal (press the Windows key, type `terminal`, press Enter) and type:
 
 ```
@@ -34,7 +42,9 @@ It should answer with 3.9 or higher.
 git --version
 ```
 
-**3. Tell Git who you are.** This name and address go into your project's history, and everyone can read them if you publish it. A nickname is fine. If you have a GitHub account, use its no-reply address, from Settings, Emails.
+**3. Tell Git who you are.** This name and address go into your project's history, and everyone can read them if you publish it. A nickname is fine. Don't use your real address:
+- With a GitHub account, use its no-reply address, from Settings, Emails.
+- Without one, use a made-up address that ends in `.invalid`, such as `your-nickname@example.invalid`. Git doesn't check it, and nobody can own it. If you open a GitHub account later, change it then.
 
 ```
 git config --global user.name "your-nickname"
@@ -50,7 +60,7 @@ python tools\modkit.py doctor
 
 It names anything that is missing and how to fix it.
 
-**5. Make your mod's folder.** Choose a short name with small letters and dashes:
+**5. Make your mod's folder.** The name is only a start. You choose the real one with your assistant once the idea is clear:
 
 ```
 python tools\modkit.py new my-first-mod
@@ -58,17 +68,48 @@ python tools\modkit.py new my-first-mod
 
 It prints where the folder is.
 
-**6. Open that folder in your assistant**, not this one, and say what you want:
+**6. Install your assistant**, if you don't have it yet.
 
-> I want a mod that shows me which chests are almost empty. Use the mod-idea skill.
+*Claude Code* needs a paid Claude plan; the free one doesn't include it. Open a terminal and type:
 
-It will ask you a few questions. From there it leads you step by step, and each time you are needed, it ends with **Your turn**.
+```
+irm https://claude.ai/install.ps1 | iex
+```
+
+Then open a **new** terminal and type `claude --version`. It should answer with a number. If the first command isn't recognized, the terminal isn't PowerShell: open **PowerShell** from the Windows menu instead. More help is in [Claude's own guide](https://code.claude.com/docs/en/setup).
+
+*The beta assistants:* follow the maker's guide for [Copilot in VS Code](https://code.visualstudio.com/docs/copilot/setup) or [Codex](https://learn.chatgpt.com/docs/quickstart).
+
+**7. Open your mod's folder in the assistant**, the one step 5 printed, not this one.
+
+- *Claude Code:* in a terminal, go to the folder and start it. The first time, it opens your browser so you can sign in.
+
+  ```
+  cd "C:\path\to\my-first-mod"
+  claude
+  ```
+
+- *Copilot:* in VS Code, choose **File**, then **Open Folder**. Say yes when it asks whether you trust the folder. Open the chat and choose **Agent** below the message box.
+- *Codex:* choose the folder as your project.
+
+Then type:
+
+```
+/new-factorio-mod
+```
+
+If your assistant doesn't know that, say: "Use the new-factorio-mod skill."
+
+It asks you questions, one at a time, until it knows enough to start. Answer in your own words. "I don't know" and "you choose" are good answers. You never fill in a file. From there it leads you step by step, and each time you are needed, it ends with **Your turn**.
+
+To go on another day, open the same folder and say "go on".
 
 ## What it will ask permission for
 
 | It asks to | |
 | --- | --- |
 | Run `python tools/modkit.py ...` | Yes. This is how it tests |
+| Run `python tools/modkit.py look ...` | Yes, when you have closed your own Factorio. It opens the game on a small test world, not your save |
 | Create or change files inside your mod's folder | Yes |
 | Save a commit | Yes, if you like the result. It is a point you can go back to. Before the first one, it shows you the name and address your commits carry |
 | Run `install --yes` or `uninstall --yes` | Read what it says first. This changes your own mods folder |

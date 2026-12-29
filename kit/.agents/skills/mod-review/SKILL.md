@@ -22,6 +22,18 @@ For each finding, give the file and line, what a player would notice, and the fi
 
 Fix what matters, each fix with a test. Write the rest in the spec under known limits, and ask for the person's word on the spec again.
 
-Then explain to the person, in plain words, what the mod does to their save, what it costs and what wasn't tested. They will have to answer players' questions, so ask whether anything is unclear.
+## Get it ready for release
+
+The person's approval covers the mod exactly as it is, so make these changes before you ask for it. Several improvements in one release are kinder to players than many small releases.
+
+1. **Version and changelog.** Set `version` in `info.json`: higher than the last release, if there was one. Put the same version at the top of `changelog.txt`, written for players: what changed for them.
+2. **What players see first.** In `info.json`, ask the person which author name to show (a nickname is fine) and agree one or two sentences for `description`. Check the title and the name too: after the first release the name can't change.
+3. **License.** Ask how others may use the mod, and explain the choices briefly. MIT, "use it freely and keep my name on it", is common. Put the text in a `LICENSE` file in the mod's folder, beside `info.json`.
+4. **Thumbnail.** `thumbnail.png` beside `info.json`, 144 x 144. It must be the person's own work or something they may use. Don't use the Factorio logo.
+5. Run `python tools/modkit.py check`, then `test`.
+
+## Ask for their word
+
+Explain to the person, in plain words, what the mod does to their save, what it costs and what wasn't tested. They will have to answer players' questions, so ask whether anything is unclear.
 
 **Done when** every finding is fixed or listed: `python tools/modkit.py approve reviewed "..."`. Any later change to the mod or its tests needs a new look at what changed. Then use `mod-release`.

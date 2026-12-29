@@ -7,7 +7,9 @@ description: Write or change the specification of a Factorio mod, with milestone
 
 `docs/spec.md` is the one place that says what the mod does. The code follows it.
 
-1. Read `docs/brief.md`.
+You write it. The person only talks with you: never ask them to open or edit the file.
+
+1. Read `docs/brief.md`. If something is still open that only the person can know, ask, one question at a time.
 2. Fill the sections already in `docs/spec.md`:
    - **What the game already does**, so the mod doesn't repeat it.
    - **What this mod adds**, as things a player can see or do.
@@ -18,8 +20,10 @@ description: Write or change the specification of a Factorio mod, with milestone
    - **Milestones**: three to five steps. Each ends in something the person can see, with a "done when" that can be checked.
    - **Known limits.**
    - **Progress**: leave it empty. `mod-build` fills it.
-3. The first milestone is the smallest thing that works from start to end.
-4. Read it to the person in plain words, one section at a time. Ask what they would change.
+   Write "none" where there is nothing to say.
+3. Set `official_mods` in `modkit.json` to match the brief. Needs Space Age: remove `["base"]`. Only for the base game: keep only `["base"]`. Both: leave it. If the tests say something was **NOT TESTED** because this computer doesn't have it, tell the person.
+4. The first milestone is the smallest thing that works from start to end.
+5. Tell the person in the chat, in plain words, what they will see and do, what the mod won't do, and the milestones. Leave out the technical parts unless they matter to them. Ask what they would change.
 
 **A spec holds only the current design.** When something changes, rewrite the section. Don't keep old versions or a list of changes; Git has those.
 

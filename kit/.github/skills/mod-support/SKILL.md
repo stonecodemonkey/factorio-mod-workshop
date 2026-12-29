@@ -10,7 +10,7 @@ description: Handle a bug report, a player's question or a Factorio update for a
 2. Write a test that shows the problem. It must fail now. If you can't make it fail, say so, and ask for more rather than guessing a fix.
 3. Fix the cause. The new test passes, and so do all the others.
 4. Look for the same mistake elsewhere in the mod.
-5. Unless the mod is unusable, let fixes gather and release them together with `mod-release`.
+5. Unless the mod is unusable, let fixes gather and release them together: `mod-review` for what changed, then `mod-release`.
 
 **A wish.** Compare it with the brief. Does it fit what the mod is for? It is the person's mod: "no, thank you" is a fine answer.
 

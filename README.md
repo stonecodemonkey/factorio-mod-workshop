@@ -1,22 +1,32 @@
 # Factorio Mod Workshop
 
+**Have an idea for a Factorio mod? Paste this to your AI assistant:**
+
+```
+Read https://github.com/stonecodemonkey/factorio-mod-workshop and follow its SETUP.md. Explain what will happen, and change nothing until I say yes.
+```
+
+It explains the kit, asks where your workspace should go, and sets everything up there. Then you open the new folder, type `/new-factorio-mod`, and answer its questions until it knows enough to start. You never fill in a file. The assistant has to run on your own Windows computer, like Claude Code: a chat in the browser can't test a mod.
+
+What it will do is written in [SETUP.md](SETUP.md). To set it up by hand instead, open [kit/START-HERE.md](kit/START-HERE.md).
+
+## What it is
+
 A kit for people with an idea for a Factorio mod and an AI assistant, but little or no programming experience. It takes them from the idea to a tested release.
 
 - **A way of working:** seven skills, from the first interview through spec, tests and review to release and support.
-- **A tool, `modkit.py`:** it looks things up in the installed game, checks the mod, tests it in a hidden Factorio, and builds the release zip. A step stays closed until the one before it has passed.
+- **A tool, `modkit.py`:** it looks things up in the installed game, checks the mod, tests it in a hidden Factorio, and builds the release zip. It won't build the release until the checks and tests have passed.
 - **A starter mod** that already loads, with a test of each kind.
-
-To build a mod, open [kit/START-HERE.md](kit/START-HERE.md).
 
 ## State
 
-Windows only, Factorio 2.1.24 or newer. In development. The tools have automatic tests. Nobody has yet taken a mod from idea to release with the kit. The files for GitHub Copilot and Codex are untested.
+Windows only, Factorio 2.1.24 or newer. In development. The tools have automatic tests. One mod made with it has been released, by the kit's author: [World export](https://mods.factorio.com/mod/world-export). No newcomer has yet taken a mod from idea to release with the kit. The files for GitHub Copilot and Codex are untested.
 
 It can't promise that a mod is good or free of bugs. It makes sure the mod was tested, and that its author knows what wasn't.
 
 ## What it needs
 
-Factorio, Python (its standard library only), Git and an assistant that can run programs on the same computer. Nothing else is downloaded.
+Factorio, Python (its standard library only), Git and an assistant that can run programs on the same computer. If Python or Git is missing, the setup offers to install it. Nothing else is downloaded.
 
 ## Working on the kit
 

@@ -7,6 +7,7 @@ Paste the message to your assistant first. If that doesn't help:
 | `python` isn't recognized, or the Microsoft Store opens | Install Python from python.org and tick "Add python.exe to PATH". Then open a **new** terminal |
 | `git` isn't recognized | Install Git from git-scm.com, then open a new terminal |
 | Factorio wasn't found | `python tools/modkit.py doctor --factorio "D:\Games\Factorio"`, with the folder that holds `bin` and `data` |
+| "This is the kit, not a mod's folder" | Open your mod's folder in the assistant instead. The message lists the ones it found |
 | Factorio is too old | Update it. The hidden tests need 2.1.24 or newer |
 | "check is out of date" | Something changed since it passed. Run `check` and `test` again |
 | "these names may become public" | See below |
@@ -20,7 +21,9 @@ Paste the message to your assistant first. If that doesn't help:
 
 ## The commits show a name or address you don't want public
 
-Do this before the project is published. Afterwards, others may already have a copy. In the mod's folder, with everything committed:
+Use a nickname, and an address that isn't your real one: GitHub's no-reply address (on GitHub: Settings, Emails), or a made-up one such as `your-nickname@example.invalid`.
+
+If nothing is committed yet, the two `git config` lines are enough. Otherwise do all of this before the project is published. Afterwards, others may already have a copy. In the mod's folder, with everything committed:
 
 ```
 git config user.name "your-nickname"

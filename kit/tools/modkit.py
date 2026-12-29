@@ -2,6 +2,7 @@
 
     python tools/modkit.py doctor               is this computer ready?
     python tools/modkit.py new NAME [--in DIR] [--title T] [--author A]
+    python tools/modkit.py rename NAME [--title T]   change the mod's name, before its first release
     python tools/modkit.py api NAME             look up the installed game's API
     python tools/modkit.py data WORDS           look up items, recipes, buildings... (or TYPE/NAME)
     python tools/modkit.py check                find mistakes without playing
@@ -10,7 +11,7 @@
     python tools/modkit.py package [--draft]    build the release zip and run the game tests on the zip
     python tools/modkit.py install [--yes]      put the tested zip into your own game
     python tools/modkit.py uninstall [--yes]
-    python tools/modkit.py approve WHAT NOTE    record what the person said (brief, spec, played, reviewed)
+    python tools/modkit.py approve WHAT NOTE    record what the person said (brief, spec, identity, played, reviewed)
     python tools/modkit.py status               what has passed, and what is out of date
 
 Hidden games run in .modkit/ inside the project, with their own settings, mods and saves.
@@ -50,6 +51,8 @@ enable-crash-log-uploading=false
 """ + SYNC_OFF + "\n"
 HARMLESS = "Cloud player-data.json unavailable"  # what a game with no Steam connection logs
 APPROVALS = {"brief": "docs/brief.md", "spec": "docs/spec.md", "identity": None, "played": None, "reviewed": None}
+# What a new mod starts with. None of it may reach players.
+PLACEHOLDERS = {"name": "my-first-mod", "author": "your name", "description": "Describe your mod in one or two sentences."}
 
 
 class Stop(Exception):
@@ -256,7 +259,9 @@ class Project:
     def __init__(self):
         path = HOME / "modkit.json"
         if not path.is_file():
-            raise Stop("No mod here yet. Start one with: python tools/modkit.py new my-mod")
+            near = sorted({f.parent for d in (HOME.parent, HOME.parent.parent) for f in d.glob("*/modkit.json")})
+            raise Stop("This is the kit, not a mod's folder." + (" Open one of these in your assistant instead:\n  " + "\n  ".join(map(str, near))
+                       if near else " Start a mod with: python tools/modkit.py new my-first-mod"))
         self.config = json.loads(read(path))
         self.name = self.config["mod"]
         self.mod = HOME / self.name
@@ -275,6 +280,15 @@ class Project:
 
     def lua(self, folder):
         return sorted((self.tests / folder).glob("*.lua")) if (self.tests / folder).is_dir() else []
+
+    def official_sets(self, game):
+        """The sets of official mods to test with, as far as this computer has them, and the ones it lacks."""
+        wanted, sets = self.config.get("official_mods") or [OFFICIAL], []
+        lacks = sorted({m for s in wanted for m in s if not (game.data / m).is_dir()})
+        for s in wanted:
+            if (have := [m for m in s if m not in lacks]) not in sets:
+                sets.append(have)
+        return sets, lacks
 
     def other_mods(self):
         """Mods this one needs beside the official ones: their zips go in tests/mods."""
@@ -486,7 +500,7 @@ def index(files, prefix):
     return f"return {{\n{rows}\n}}\n"
 
 
-def run_game(game, p, source, official, label, plain=False):
+def run_game(game, p, source, official, label, plain=False, scenes=()):
     """The game tests, and the inside tests, against a mod folder or a zip."""
     root = new_root(label)
     zips, others = p.other_mods()
@@ -500,8 +514,9 @@ def run_game(game, p, source, official, label, plain=False):
     if plain:
         return run_scenario(game, root, "load_scenario.lua", mods, {"target.lua": f'return "{p.name}"\n'}, 60)
     tests, inside, extra = p.lua("game"), p.lua("inside"), ()
-    files = {"tests_index.lua": index(tests, "tests.")}
+    files = {"tests_index.lua": index(tests, "tests."), "scenes_index.lua": index(scenes, "scenes.")}
     files.update({f"tests/{f.name}": read(f) for f in tests})
+    files.update({f"scenes/{f.name}": read(f) for f in scenes})
     if inside:
         if not (p.mod / "control.lua").is_file():
             raise Stop("tests/inside needs a control.lua in the mod. Without one there is no inside: use tests/game.")
@@ -521,9 +536,10 @@ def all_tests(game, p, source, label):
     if (units := p.lua("unit")) and source.is_dir():
         jobs["unit"] = lambda: run_lua(game, p, f"{label}-unit", units)
     if p.lua("game") or p.lua("inside"):
-        for n, official in enumerate(p.config.get("official_mods") or [OFFICIAL]):
+        for n, official in enumerate(p.official_sets(game)[0]):
             title = "base game only" if official == ["base"] else "with " + ", ".join(m for m in official if m != "base")
-            jobs[title] = lambda n=n, official=official: run_game(game, p, source, official, f"{label}-game-{n + 1}")
+            jobs[title] = lambda n=n, official=official: run_game(game, p, source, official, f"{label}-game-{n + 1}",
+                                                                      scenes=() if n else p.lua("scenes"))  # look uses the first set
     else:
         raise Stop("There are no game tests yet. Add one in tests/game: a mod with no tests can't pass.")
     # Each run has its own folder, so they don't depend on each other.
@@ -538,7 +554,11 @@ def cmd_test(args):
     mark = p.fingerprint(game)
     groups = all_tests(game, p, p.mod, "test")
     ok = all([show(results, title) for title, results in groups.items()])
-    record("test", {"ok": ok, "for": mark, "note": f"{sum(map(len, groups.values()))} tests on Factorio {game.version}"})
+    lacks = p.official_sets(game)[1]
+    without = f", not with {', '.join(lacks)}" if lacks else ""
+    if lacks:
+        print(f"NOT TESTED with {', '.join(lacks)}: this computer doesn't have it, or modkit.json spells it differently.")
+    record("test", {"ok": ok, "for": mark, "note": f"{sum(map(len, groups.values()))} tests on Factorio {game.version}{without}"})
     return ok
 
 
@@ -560,7 +580,7 @@ def cmd_look(args):
     shutil.copytree(p.mod, root / "mods" / p.name)
     helper_mod(root, "modkit-look", {"scenarios/look/control.lua": read(TOOLS / "test-helper" / "look.lua"),
                                      "scenarios/look/scene.lua": read(scene)})
-    enable(root, [*(p.config.get("official_mods") or [OFFICIAL])[0], *others, p.name, "modkit-look"])
+    enable(root, [*p.official_sets(game)[0][0], *others, p.name, "modkit-look"])
     subprocess.Popen([str(game.exe), "--mod-directory", str(root / "mods"), "--load-scenario", "modkit-look/look"],
                      cwd=game.exe.parent, env=game.env())
     print("Factorio is opening on the scene. Autosave is off there. Close the game when you've seen enough.")
@@ -603,6 +623,10 @@ def build_zip(p, draft):
 
 def cmd_package(args):
     game, p = Game.find(), Project()
+    left = [k for k, v in PLACEHOLDERS.items() if str(p.info.get(k) or "").strip() in ("", v)]
+    if left and not args.draft:  # first, because changing them makes check and test out of date
+        raise Stop(f"{p.name}/info.json still has the starter text for: {', '.join(left)}. Players would see it. Ask the person what "
+                   "it should say. The name is changed with: python tools/modkit.py rename NAME\n--draft builds a zip to try without this.")
     for gate in ("check", "test"):
         state = current(p, game, gate)
         if state != "passed":
@@ -615,7 +639,7 @@ def cmd_package(args):
     mark = p.fingerprint(game)
     out, count = build_zip(p, args.draft)
     groups = all_tests(game, p, out, "zip")
-    official = (p.config.get("official_mods") or [OFFICIAL])[-1]
+    official = p.official_sets(game)[0][-1]
     groups["the zip by itself"] = run_game(game, p, out, official, "zip-plain", plain=True)
     ok = all([show(results, title) for title, results in groups.items()])
     record("package", {"ok": ok, "for": mark, "draft": args.draft, "zip": out.name,
@@ -702,8 +726,23 @@ def approval(p, game, what):
     return "not yet" if not e else "yes" if e["for"] == approval_mark(what, p, game) else "changed since"
 
 
+def unfilled(what):
+    """The parts of the brief or the spec that hold nothing yet."""
+    text = read(HOME / APPROVALS[what])
+    if what == "brief":
+        parts = re.findall(r"^- \*\*(.+?):\*\*(.*?)(?=^- \*\*|\Z)", text, re.M | re.S)
+    else:
+        parts = [(name, body) for name, body in re.findall(r"^## ([^\n]+)\n?(.*?)(?=^## |\Z)", text, re.M | re.S)
+                 if not re.match(r"[\d. ]*(Unknowns|Progress)\b", name)]
+    table_head = r"^\|[^\n]*\n\|[-| :]+\|[ ]*$"
+    return [name.strip() for name, body in parts if not re.sub(table_head, "", body, flags=re.M).strip()]
+
+
 def cmd_approve(args):
     game, p = Game.find(), Project()
+    if APPROVALS[args.what] and (empty := unfilled(args.what)):
+        raise Stop(f"{APPROVALS[args.what]} says nothing yet under: {'; '.join(empty)}. The assistant writes it from what the person said, "
+                   'or "none". Then ask for their yes.')
     record("approved " + args.what, {"ok": True, "for": approval_mark(args.what, p, game), "note": " ".join(args.note)})
     print(f"Recorded as the person's own words: {args.what}: {' '.join(args.note)}")
     return True
@@ -752,30 +791,42 @@ def cmd_doctor(args):
     if not shutil.which("git"):
         print("PROBLEM  Git isn't installed. Get it from git-scm.com, then open a new terminal.")
         return False
+    project = (HOME / "modkit.json").is_file() and (HOME / ".git").exists()
     for key in ("user.name", "user.email"):
         value = subprocess.run(["git", "config", "--get", key], capture_output=True, text=True, cwd=HOME).stdout.strip()
         if not value:
-            print(f"PROBLEM  Git has no {key}. Set it with: git config --global {key} \"...\"")
+            print(f"PROBLEM  Git has no {key}. " + (f"In this folder, run: git config {key} \"...\"" if project
+                  else "START-HERE.md, step 3, says how to set it."))
             ok = False
-        elif key == "user.email" and not value.endswith("noreply.github.com"):
-            print("note     Your Git email becomes public if you publish. GitHub gives you a no-reply address: Settings, Emails.")
+        elif key == "user.email" and not value.endswith(("noreply.github.com", ".invalid")):
+            print("note     Your Git email becomes public if you publish. " + ("docs/kit/troubleshooting.md" if project else "START-HERE.md, step 3,") + " says what to use instead.")
         else:
             print(f"ok       Git {key} is set")
     print("Ready." if ok else "Fix the problems above, then run doctor again.")
     return ok
 
 
-def cmd_new(args):
-    name = args.name
+def good_name(name):
     if not re.fullmatch(r"[a-z][a-z0-9-]{3,48}", name):
         raise Stop("Use 4 to 49 small letters, digits and dashes, starting with a letter: for example steel-chest-labels.")
+    return name
+
+
+def title_from(name):
+    return name.replace("-", " ").capitalize()
+
+
+def cmd_new(args):
+    name = good_name(args.name)
     template = HOME / "template"
     if not template.is_dir():
         raise Stop("Run this in the kit folder, not inside a mod.")
-    target = (pathlib.Path(args.in_).resolve() if args.in_ else HOME.parent) / name
+    # Beside the kit, and never inside the downloaded repo that holds it.
+    beside = HOME.parent.parent if (HOME.parent / "SETUP.md").is_file() else HOME.parent
+    target = (pathlib.Path(args.in_).resolve() if args.in_ else beside) / name
     if target.exists():
         raise Stop(f"{target} already exists. Nothing was changed.")
-    words = {"@NAME@": name, "@TITLE@": args.title or name.replace("-", " ").capitalize(), "@AUTHOR@": args.author or "your name"}
+    words = {"@NAME@": name, "@TITLE@": args.title or title_from(name), "@AUTHOR@": args.author or "your name"}
     for f in files_in(template):
         rel = f.relative_to(template).as_posix()
         rel = ".gitignore" if rel == "gitignore" else re.sub(r"^mod/", name + "/", rel)
@@ -795,7 +846,47 @@ def cmd_new(args):
     if (WORK / "factorio-path.txt").is_file():
         write(target / ".modkit" / "factorio-path.txt", read(WORK / "factorio-path.txt"))
     git = shutil.which("git") and subprocess.run(["git", "init", "-q", "-b", "main"], cwd=target).returncode == 0
-    print(f"Made {target}{'' if git else ' (without Git: run doctor)'}\nOpen that folder in your assistant and say what you want, for example:\n  I want a mod that ... Use the mod-idea skill.")
+    print(f"Made {target}{'' if git else ' (without Git: run doctor)'}\nOpen that folder in your assistant and type:\n  /new-factorio-mod\nIf it doesn't know that, say: Use the new-factorio-mod skill.")
+    return True
+
+
+def cmd_rename(args):
+    p, new = Project(), good_name(args.name)
+    old, target = p.name, HOME / new
+    if new != old and target.exists():
+        raise Stop(f"{target} already exists. Nothing was changed.")
+    installed = evidence().get("installed", {}).get("file")
+    if installed and (Game.find().user_data() / "mods" / installed).is_file():
+        raise Stop(f"{installed} is in your game under the old name. Run: python tools/modkit.py uninstall\nNothing was changed.")
+    old_title = p.info.get("title", "")
+    title = args.title or (title_from(new) if old_title == title_from(old) else old_title)
+    # The whole name only, also inside names made from it: my-mod-example, __my-mod__.
+    whole = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(old)}(?![A-Za-z0-9])")
+    try:
+        p.mod.rename(target)
+    except OSError:
+        raise Stop(f"{p.mod} couldn't be renamed. Close whatever has it open. Nothing was changed.")
+    own_tests = [f for f in p.tests.rglob("*") if (p.tests / "mods") not in (f, *f.parents)]
+    for f in sorted([*target.rglob("*"), *own_tests], key=lambda f: len(f.parts), reverse=True):  # deepest first
+        if whole.search(f.name):
+            f.rename(f.with_name(whole.sub(new, f.name)))
+    docs = [f for f in (HOME / "docs").glob("*.md")]
+    changed = []
+    for f in [HOME / "modkit.json", *docs, *files_in(target), *files_in(p.tests)]:
+        if f.suffix not in (".lua", ".json", ".cfg", ".txt", ".md"):
+            continue
+        before = read(f)
+        text = whole.sub(new, before)
+        if f == target / "info.json":
+            text = re.sub(r'("title"\s*:\s*)"(?:\\.|[^"\\])*"', lambda m: m.group(1) + json.dumps(title, ensure_ascii=False), text, count=1)
+        elif f in docs and old_title:
+            first, end, rest = text.partition("\n")
+            text = first.replace(old_title, title) + end + rest
+        if text != before:
+            write(f, text)
+            changed.append(f.relative_to(HOME).as_posix())
+    print(f"The mod is now {new}, shown to players as \"{title}\". The project's own folder keeps its name. Changed:\n  " + "\n  ".join(changed))
+    print("Run check and test again. Don't rename a mod after its first release: the portal and players' saves would take it for another mod.")
     return True
 
 
@@ -948,6 +1039,9 @@ def main():
     s.add_argument("--in", dest="in_")
     s.add_argument("--title")
     s.add_argument("--author")
+    s = command("rename", cmd_rename)
+    s.add_argument("name")
+    s.add_argument("--title")
     command("api", cmd_api).add_argument("name")
     command("data", cmd_data).add_argument("words", nargs="+")
     command("check", cmd_check)

@@ -1,5 +1,5 @@
 -- The kit's test driver: runs every game test on a flat test surface, one after another, then
--- writes one result file and ends the game. Generated files beside it: tests_index.lua, token.lua.
+-- writes one result file and ends the game. Generated files beside it: tests_index.lua, scenes_index.lua, token.lua.
 local files = require("tests_index")
 local TOKEN = require("token")
 local SURFACE = "modkit-test"
@@ -11,6 +11,16 @@ for _, f in ipairs(files) do
   for name in pairs(f.tests) do names[#names + 1] = name end
   table.sort(names)
   for _, name in ipairs(names) do list[#list + 1] = { file = f.file, name = name, test = f.tests[name] } end
+end
+
+-- Scenes come last: like look.lua, they research everything, which no other test should notice.
+for _, f in ipairs(require("scenes_index")) do
+  assert(type(f.tests) == "function", "tests/scenes/" .. f.file .. ".lua must return a function")
+  list[#list + 1] = { file = "scene " .. f.file, name = "builds", scene = true, test = function(t)
+    t.player.force.research_all_technologies()
+    f.tests({ player = t.player, surface = t.surface })
+    t.after(60, function() end)
+  end }
 end
 
 local pending = {} -- steps a test asked for with t.after
@@ -62,10 +72,15 @@ local function call(fn, ...)
   return ok
 end
 
-local function finish()
+local function run_inside()
+  if storage.inside_done then return end
+  storage.inside_done = true
   if remote.interfaces["modkit-inside"] then
     for _, r in ipairs(remote.call("modkit-inside", "run", 1)) do storage.results[#storage.results + 1] = r end
   end
+end
+
+local function finish()
   local passed = #storage.results > 0
   for _, r in ipairs(storage.results) do passed = passed and r.ok end
   helpers.write_file("modkit/result.json", helpers.table_to_json({ token = TOKEN, passed = passed, tests = storage.results }), false)
@@ -77,6 +92,7 @@ local function step()
   local phase = storage.phase
   if phase == "start" then
     local e = list[storage.i]
+    if not e or e.scene then run_inside() end
     if not e then return finish() end
     clean()
     local two = type(e.test) == "table"
@@ -103,7 +119,7 @@ script.on_init(function()
   local s = game.create_surface(SURFACE)
   s.generate_with_lab_tiles = true
   s.always_day = true
-  s.request_to_generate_chunks({ 0, 0 }, 4)
+  s.request_to_generate_chunks({ 0, 0 }, 5)
   s.force_generate_chunk_requests()
 end)
 
