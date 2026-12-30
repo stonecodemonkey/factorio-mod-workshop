@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 787" width="1000" height="787" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>The workflow, from setting up to supporting a released mod</title>
+<style>.t{fill:none;stroke:#59636e;stroke-width:2}</style>
+<rect width="1000" height="787" rx="10" fill="#ffffff"/>
+<text x="24" y="38" font-size="22" fill="#1f2328" text-anchor="start" font-weight="600">From an idea to a released mod</text>
+<rect x="24.0" y="55.0" width="49.1" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="49" y="77" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">You</text>
+<rect x="87.1" y="55.0" width="133.6" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="154" y="77" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Your assistant</text>
+<rect x="234.6" y="55.0" width="225.8" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="1.3"/><text x="348" y="77" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">The tool, in the real game</text>
+<rect x="474.5" y="55.0" width="264.2" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="3.5"/><text x="607" y="77" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Thick edge: the tool can refuse</text>
+<circle cx="38" cy="150" r="14" fill="#59636e"/><text x="38" y="155" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">1</text><text x="60" y="156" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Set up</text>
+<path d="M150 150H960.0" class="t"/><path d="M150 142v16M960.0 142v16" class="t"/>
+<rect x="180.1" y="133.0" width="156.6" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="258" y="155" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Explains the plan</text>
+<rect x="366.8" y="133.0" width="79.8" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="407" y="155" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Say yes</text>
+<rect x="476.7" y="133.0" width="172.0" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="563" y="155" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Makes the workspace</text>
+<rect x="678.8" y="133.0" width="79.8" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="1.3"/><text x="719" y="155" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Test it</text>
+<rect x="788.6" y="133.0" width="141.3" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="859" y="155" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Open the folder</text>
+<circle cx="38" cy="212" r="14" fill="#59636e"/><text x="38" y="217" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">2</text><text x="60" y="218" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Idea</text>
+<path d="M150 212H894.9" class="t"/><path d="M150 204v16M894.9 204v16" class="t"/>
+<path d="M499.4 212V240q0 10 -10 10H194.0q-10 0 -10 -10V212" class="t"/>
+<rect x="261.3" y="241" width="160.7" height="18" fill="#ffffff"/><text x="342" y="254" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">until nothing is open</text>
+<path d="M249.3 250l9 -5v10z" fill="#59636e"/>
+<path d="M647.2 212V265q0 10 -10 10H194.0q-10 0 -10 -10V212" class="t"/>
+<rect x="352.5" y="266" width="126.2" height="18" fill="#ffffff"/><text x="416" y="279" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">not what I meant</text>
+<path d="M340.5 275l9 -5v10z" fill="#59636e"/>
+<circle cx="184.0" cy="212" r="3.5" fill="#59636e"/>
+<circle cx="499.4" cy="212" r="3.5" fill="#59636e"/>
+<circle cx="647.2" cy="212" r="3.5" fill="#59636e"/>
+<rect x="218.0" y="195.0" width="141.3" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="289" y="217" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Asks a question</text>
+<rect x="393.3" y="195.0" width="72.1" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="429" y="217" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Answer</text>
+<rect x="533.4" y="195.0" width="79.8" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="573" y="217" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Sums up</text>
+<rect x="681.2" y="195.0" width="179.7" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="3.5"/><text x="771" y="217" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Say yes, pick a name</text>
+<circle cx="38" cy="324" r="14" fill="#59636e"/><text x="38" y="329" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">3</text><text x="60" y="330" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Plan</text>
+<path d="M150 324H823.9" class="t"/><path d="M150 316v16M823.9 316v16" class="t"/>
+<path d="M789.9 324V352q0 10 -10 10H194.0q-10 0 -10 -10V324" class="t"/>
+<rect x="389.4" y="353" width="195.1" height="18" fill="#ffffff"/><text x="487" y="366" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">an answer changes the plan</text>
+<path d="M377.4 362l9 -5v10z" fill="#59636e"/>
+<circle cx="184.0" cy="324" r="3.5" fill="#59636e"/>
+<circle cx="789.9" cy="324" r="3.5" fill="#59636e"/>
+<rect x="218.0" y="307.0" width="141.3" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="289" y="329" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Writes the plan</text>
+<rect x="393.3" y="307.0" width="79.8" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="3.5"/><text x="433" y="329" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Say yes</text>
+<rect x="507.1" y="307.0" width="248.9" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="632" y="329" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Tries its guesses in the game</text>
+<circle cx="38" cy="411" r="14" fill="#59636e"/><text x="38" y="416" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">4</text><text x="60" y="417" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Build</text>
+<path d="M150 411H960.0" class="t"/><path d="M150 403v16M960.0 403v16" class="t"/>
+<path d="M695.4 411V439q0 10 -10 10H188.9q-10 0 -10 -10V411" class="t"/>
+<rect x="401.6" y="440" width="71.1" height="18" fill="#ffffff"/><text x="437" y="453" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">it fails</text>
+<path d="M389.6 449l9 -5v10z" fill="#59636e"/>
+<path d="M902.2 411V464q0 10 -10 10H188.9q-10 0 -10 -10V411" class="t"/>
+<rect x="487.8" y="465" width="105.6" height="18" fill="#ffffff"/><text x="541" y="478" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">not right yet</text>
+<path d="M475.8 474l9 -5v10z" fill="#59636e"/>
+<path d="M931.1 411V489q0 10 -10 10H188.9q-10 0 -10 -10V411" class="t"/>
+<rect x="512.5" y="490" width="84.9" height="18" fill="#ffffff"/><text x="555" y="503" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">next piece</text>
+<path d="M500.5 499l9 -5v10z" fill="#59636e"/>
+<circle cx="178.9" cy="411" r="3.5" fill="#59636e"/>
+<circle cx="695.4" cy="411" r="3.5" fill="#59636e"/>
+<circle cx="902.2" cy="411" r="3.5" fill="#59636e"/>
+<circle cx="931.1" cy="411" r="3.5" fill="#59636e"/>
+<rect x="207.8" y="394.0" width="125.9" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="271" y="416" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Writes a test</text>
+<rect x="362.7" y="394.0" width="141.3" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="433" y="416" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Writes the code</text>
+<rect x="532.9" y="394.0" width="133.6" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="1.3"/><text x="600" y="416" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Check and test</text>
+<rect x="724.3" y="394.0" width="149.0" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="799" y="416" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Look in the game</text>
+<circle cx="38" cy="548" r="14" fill="#59636e"/><text x="38" y="553" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">5</text><text x="60" y="554" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Review</text>
+<path d="M150 548H854.7" class="t"/><path d="M150 540v16M854.7 540v16" class="t"/>
+<path d="M462.4 548V576q0 10 -10 10H194.0q-10 0 -10 -10V548" class="t"/>
+<rect x="253.2" y="577" width="140.0" height="18" fill="#ffffff"/><text x="323" y="590" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">fix and test again</text>
+<path d="M241.2 586l9 -5v10z" fill="#59636e"/>
+<circle cx="184.0" cy="548" r="3.5" fill="#59636e"/>
+<circle cx="462.4" cy="548" r="3.5" fill="#59636e"/>
+<rect x="218.0" y="531.0" width="210.4" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="323" y="553" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Reads it with fresh eyes</text>
+<rect x="496.4" y="531.0" width="210.4" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="602" y="553" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Sets version and license</text>
+<rect x="740.9" y="531.0" width="79.8" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="781" y="553" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Say yes</text>
+<circle cx="38" cy="635" r="14" fill="#59636e"/><text x="38" y="640" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">6</text><text x="60" y="641" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Release</text>
+<path d="M150 635H960.0" class="t"/><path d="M150 627v16M960.0 627v16" class="t"/>
+<path d="M810.1 635V663q0 10 -10 10H187.4q-10 0 -10 -10V635" class="t"/>
+<rect x="330.7" y="664" width="326.1" height="18" fill="#ffffff"/><text x="494" y="677" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">something felt wrong: fix it and review again</text>
+<path d="M318.7 673l9 -5v10z" fill="#59636e"/>
+<circle cx="177.4" cy="635" r="3.5" fill="#59636e"/>
+<circle cx="810.1" cy="635" r="3.5" fill="#59636e"/>
+<rect x="204.7" y="618.0" width="133.6" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="1.3"/><text x="272" y="640" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Check and test</text>
+<rect x="365.7" y="618.0" width="125.9" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="3.5"/><text x="429" y="640" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Build the zip</text>
+<rect x="518.9" y="618.0" width="102.9" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="3.5"/><text x="570" y="640" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Install it</text>
+<rect x="649.2" y="618.0" width="133.6" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="716" y="640" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Play on a copy</text>
+<rect x="837.5" y="618.0" width="95.2" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="885" y="640" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Upload it</text>
+<circle cx="38" cy="722" r="14" fill="#59636e"/><text x="38" y="727" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">7</text><text x="60" y="728" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Support</text>
+<path d="M150 722H945.4" class="t"/><path d="M150 714v16M945.4 714v16" class="t"/>
+<path d="M911.4 722V750q0 10 -10 10H194.0q-10 0 -10 -10V722" class="t"/>
+<rect x="501.8" y="751" width="91.8" height="18" fill="#ffffff"/><text x="548" y="764" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">next report</text>
+<path d="M489.8 760l9 -5v10z" fill="#59636e"/>
+<circle cx="184.0" cy="722" r="3.5" fill="#59636e"/>
+<circle cx="911.4" cy="722" r="3.5" fill="#59636e"/>
+<rect x="218.0" y="705.0" width="133.6" height="34" rx="17.0" fill="#ffe3b0" stroke="#b36b00" stroke-width="1.3"/><text x="285" y="727" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Paste a report</text>
+<rect x="385.6" y="705.0" width="202.8" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="487" y="727" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Shows the bug in a test</text>
+<rect x="622.3" y="705.0" width="87.5" height="34" rx="4" fill="#dbe8fb" stroke="#3b6cb3" stroke-width="1.3"/><text x="666" y="727" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Fixes it</text>
+<rect x="743.8" y="705.0" width="133.6" height="34" rx="4" fill="#d6f0dc" stroke="#2f7d46" stroke-width="1.3"/><text x="811" y="727" font-size="14.5" fill="#1f2328" text-anchor="middle" font-weight="400">Check and test</text>
+</svg>

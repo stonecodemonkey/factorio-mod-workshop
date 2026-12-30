@@ -123,7 +123,7 @@ def nothing_private():
     for f in [p for d in ("kit", "source", "tools", "docs", "tests", "spike") for p in (ROOT / d).rglob("*") if p.is_file()] + [ROOT / "README.md", ROOT / "SETUP.md", ROOT / "CLAUDE.md", ROOT / "LICENSE"]:
         if ".modkit" in f.parts or "runs" in f.parts or "__pycache__" in f.parts:
             continue
-        assert f.suffix in (".md", ".lua", ".py", ".json", ".txt", ".cfg", "") , f"unexpected file {f}"
+        assert f.suffix in (".md", ".lua", ".py", ".json", ".txt", ".cfg", ".svg", "") , f"unexpected file {f}"
         text = f.read_text(encoding="utf-8").lower()
         for word in mine:
             assert word not in text, f"{f} holds {word}"

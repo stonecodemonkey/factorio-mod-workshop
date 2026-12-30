@@ -8,7 +8,11 @@ Read https://github.com/stonecodemonkey/factorio-mod-workshop and follow its SET
 
 It explains the kit, asks where your workspace should go, and sets everything up there. Then you open the new folder, type `/new-factorio-mod`, and answer its questions until it knows enough to start. You never fill in a file. The assistant has to run on your own Windows computer, like Claude Code: a chat in the browser can't test a mod.
 
-What it will do is written in [SETUP.md](SETUP.md). To set it up by hand instead, open [kit/START-HERE.md](kit/START-HERE.md).
+![The workflow in seven tracks: set up, idea, plan, build, review, release and support. You answer, look and say yes; the assistant writes; the tool tests in the real game. Loops run back until it is right.](docs/workflow.svg)
+
+The tool itself can refuse only the steps with a thick edge. The rest are rules your assistant is told to follow.
+
+What the setup will do is written in [SETUP.md](SETUP.md). To set it up by hand instead, open [kit/START-HERE.md](kit/START-HERE.md).
 
 ## What it is
 
